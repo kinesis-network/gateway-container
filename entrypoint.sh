@@ -34,13 +34,11 @@ if [ -f /etc/wireguard/${IFACE_NAME}.conf ]; then
   done
 fi
 
-# A per-gateway password, when the deployer passes one; the image's default otherwise.
-# A bad value keeps the default rather than stopping the gateway (set -e).
-if [ -n "${SSH_PASSWORD:-}" ]; then
-  case "$SSH_PASSWORD" in
-    *$'\n'*) echo "[!] SSH_PASSWORD holds a newline; keeping the default" ;;
-    *) printf 'ssh-agent:%s\n' "$SSH_PASSWORD" | chpasswd || echo "[!] chpasswd failed; keeping the default" ;;
-  esac
+# The key sshd lets in (AuthorizedKeysFile). Without one it lets nobody in, and
+# still runs: it is what keeps the container up.
+if [ -z "${SSH_AUTHORIZED_KEY:-}" ]; then
+  echo "[*] No SSH_AUTHORIZED_KEY; SSH logins are off"
 fi
+printf '%s\n' "${SSH_AUTHORIZED_KEY:-}" > /etc/ssh/authorized_keys
 
 /usr/sbin/sshd -D

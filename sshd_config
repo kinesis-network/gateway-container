@@ -1,9 +1,13 @@
 Port 22
 PermitRootLogin no
-PasswordAuthentication yes
+AllowUsers ssh-agent
+AuthenticationMethods publickey
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+# Written by entrypoint.sh from SSH_AUTHORIZED_KEY.
+AuthorizedKeysFile /etc/ssh/authorized_keys
 # The only client is dynamo-admin, which asks for remote forwards (tcpip-forward on 0.0.0.0, so they
-# answer on wg0) and nothing else: no shell, no command, no local forwards. Anyone else who reaches
-# this port with the shared credential gets no further than that.
+# answer on wg0) and nothing else: no shell, no command, no local forwards.
 AllowTcpForwarding remote
 GatewayPorts yes
 PermitOpen none

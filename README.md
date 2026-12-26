@@ -26,6 +26,18 @@ docker run -d \
 # To use this network, point 192.168.10.2 as the default gateway.
 ```
 
+## SSH
+
+sshd runs on port 22 and takes remote port forwards only, for the user `ssh-agent`.
+Pass the public key to let in as an environment variable:
+
+```
+-e SSH_AUTHORIZED_KEY="$(cat id_ed25519.pub)"
+```
+
+Without it nobody can log in. This needs version 0.2.0 or later: give the version
+in the image name, as `:latest` does not follow the releases.
+
 ## How to build an image
 
 ```
