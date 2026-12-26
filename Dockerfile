@@ -8,11 +8,11 @@ RUN apt-get update \
   && mv /etc/haproxy/haproxy.cfg /etc/haproxy/haproxy.cfg.backup \
   && mkdir /run/sshd
 
-ENV SSHAUTH=password
 ENV IFACE_NAME=wg0
 
-RUN useradd -m -s /usr/sbin/nologin ssh-agent \
-  && echo "ssh-agent:${SSHAUTH}" | chpasswd
+# "*" is no password at all. Without it useradd locks the account ("!"), and
+# sshd refuses a locked account even with the right key.
+RUN useradd -m -s /usr/sbin/nologin -p '*' ssh-agent
 
 COPY sshd_config /etc/ssh/sshd_config
 COPY entrypoint.sh /entrypoint.sh
