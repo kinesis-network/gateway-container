@@ -1,5 +1,9 @@
 FROM debian:bookworm-slim
 
+# A container made from the image carries it. A node loads the image from an archive, by its
+# id, so this is what tells a gateway from an app there (Spark does).
+LABEL kinesis.network/image=gateway-container
+
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
       wireguard haproxy openssh-server \
