@@ -4,9 +4,11 @@ FROM debian:bookworm-slim
 # id, so this is what tells a gateway from an app there (Spark does).
 LABEL kinesis.network/image=gateway-container
 
+# wireguard-tools, not wireguard: that one needs a package with the kernel module, and apt
+# takes a whole kernel for it. The module is the node's own.
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
-      wireguard haproxy openssh-server \
+      wireguard-tools kmod procps haproxy openssh-server \
       iproute2 iptables tcpdump iputils-ping curl \
   && apt-get clean && rm -rf /var/lib/apt/lists/* \
   && mv /etc/haproxy/haproxy.cfg /etc/haproxy/haproxy.cfg.backup \
