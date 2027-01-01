@@ -2,6 +2,9 @@
 
 ## How to launch a gateway container
 
+Copy `wg0.conf.example` to `wg0.conf` and fill in the keys and peer endpoint. `wg0.conf`
+holds a private key, so it is git-ignored; never commit it.
+
 ```
 # Create a new docker bridge
 docker network create \
@@ -35,7 +38,7 @@ Pass the public key to let in as an environment variable:
 -e SSH_AUTHORIZED_KEY="$(cat id_ed25519.pub)"
 ```
 
-Without it nobody can log in. This needs version 0.2.0 or later: give the version
+Without it nobody can log in. This needs version 0.1.2 or later: give the version
 in the image name, as `:latest` does not follow the releases.
 
 ## How to build an image
