@@ -56,3 +56,11 @@ docker run -d \
   -v ${PWD}/wg0.conf:/etc/wireguard/wg0.conf:ro \
   kinesisorg/gateway-container:latest
 ```
+
+## How to release a version
+
+Push a tag `vX.Y.Z`. The workflow builds the image for amd64 and arm64, pushes it to
+Docker Hub as `kinesisorg/gateway-container:X.Y.Z` and copies it to
+`public.ecr.aws/f3h7a1o7/gateway-container:X.Y.Z`. Nodes use the copy when Docker Hub
+refuses them, so point them at a version only when both are there. If only the copy
+failed, run "Copy a version to ECR Public" by hand with that version.

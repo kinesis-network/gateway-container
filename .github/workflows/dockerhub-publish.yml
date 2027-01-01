@@ -8,6 +8,8 @@ on:
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
+    outputs:
+      image_tag: ${{ steps.tag.outputs.image_tag }}
 
     steps:
       - name: Checkout repository
@@ -47,3 +49,12 @@ jobs:
             kinesisorg/gateway-container:${{ steps.tag.outputs.image_tag }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  copy-to-ecr:
+    needs: build-and-push
+    permissions:
+      id-token: write
+    uses: ./.github/workflows/ecr-copy.yml
+    with:
+      version: ${{ needs.build-and-push.outputs.image_tag }}
+    secrets: inherit
